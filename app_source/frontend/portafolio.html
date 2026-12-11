@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio del Armado | Banco de Pruebas de Física</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <header class="site-header">
+  <div class="header-top">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="logo-mark">⚛</span>
+      <div>
+        <strong>Banco de Pruebas &amp; Kakareta</strong>
+        <small>Laboratorio de Física • 2026</small>
+      </div>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="acceso.html">INICIO DE SESIÓN</a>
+      <a href="pruebas.html">PRUEBAS DEL PROYECTO</a>
+      <a href="portafolio.html">PORTAFOLIO</a>
+      <a href="kakareta.html">KAKARETA IA</a>
+      <a href="listas.html">LISTAS</a>
+    </nav>
+    <div class="music-bar">
+      <button type="button" id="bg-music-toggle" class="btn btn-ghost btn-xs">♪ Música: OFF</button>
+      <input type="range" id="bg-music-vol" min="0" max="1" step="0.05" value="0.25" title="Volumen música de fondo" />
+      <audio id="bg-music-audio" src="assets/music/ambient_lab.wav" loop preload="none"></audio>
+    </div>
+  </div>
+  <nav id="menu-desplegable" class="menu-nav hidden">
+    <ul class="menu-lista">
+      <li><a href="index.html">Inicio (Bienvenida)</a></li>
+      <li><a href="acceso.html">Inicio de Sesión</a></li>
+      <li><a href="pruebas.html">Pruebas del Proyecto (ESP32 &amp; Ondas)</a></li>
+      <li><a href="portafolio.html">Portafolio del Armado</a></li>
+      <li><a href="kakareta.html">Kakareta IA (Física, Mates, Química y Más)</a></li>
+      <li><a href="listas.html">Listas y Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="section-container">
+      <section class="card" style="margin-bottom: 1.25rem;">
+        <div class="card-header">
+          <div>
+            <h3>Portafolio Visual — Cómo se Fue Armando el Proyecto</h3>
+            <p class="card-sub">Fotos e hitos del proceso de construcción del banco, cableado, sensores y software. Sube tus fotos cuando quieras.</p>
+          </div>
+        </div>
+
+        <form id="portfolio-upload-form" class="portfolio-upload-bar">
+          <div class="field-compact">
+            <label for="pf-title">Título de la foto / etapa</label>
+            <input id="pf-title" type="text" placeholder="Ej. Cableado del ESP32 y montaje en base" required />
+          </div>
+          <div class="field-compact">
+            <label for="pf-stage">Etapa / Fecha</label>
+            <input id="pf-stage" type="text" placeholder="Ej. Fase 2 • Armado" />
+          </div>
+          <div class="field-compact">
+            <label for="pf-photo-file">Seleccionar foto</label>
+            <input id="pf-photo-file" type="file" accept="image/*" required />
+          </div>
+          <div class="field-compact">
+            <label for="pf-desc">Descripción</label>
+            <input id="pf-desc" type="text" placeholder="Qué se hizo en esta etapa..." />
+          </div>
+          <button type="submit" class="btn btn-accent">Agregar foto</button>
+        </form>
+
+        <div id="portfolio-grid" class="portfolio-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>Audio &amp; Música del Estudio</h3>
+            <p class="card-sub">Pista ambiental del laboratorio (también puedes activar/desactivar la música de fondo desde la barra superior)</p>
+          </div>
+        </div>
+        <audio controls src="assets/music/ambient_lab.wav" style="width: 100%;"></audio>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+  <p>&copy; 2026 Banco de Pruebas de Física &amp; Kakareta IA. Estructura multi-apartado con telemetría ESP32, portafolio y música de fondo.</p>
+</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

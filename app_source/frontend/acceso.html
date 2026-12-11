@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio de Sesión | Banco de Pruebas de Física</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <header class="site-header">
+  <div class="header-top">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="logo-mark">⚛</span>
+      <div>
+        <strong>Banco de Pruebas &amp; Kakareta</strong>
+        <small>Laboratorio de Física • 2026</small>
+      </div>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="acceso.html">INICIO DE SESIÓN</a>
+      <a href="pruebas.html">PRUEBAS DEL PROYECTO</a>
+      <a href="portafolio.html">PORTAFOLIO</a>
+      <a href="kakareta.html">KAKARETA IA</a>
+      <a href="listas.html">LISTAS</a>
+    </nav>
+    <div class="music-bar">
+      <button type="button" id="bg-music-toggle" class="btn btn-ghost btn-xs">♪ Música: OFF</button>
+      <input type="range" id="bg-music-vol" min="0" max="1" step="0.05" value="0.25" title="Volumen música de fondo" />
+      <audio id="bg-music-audio" src="assets/music/ambient_lab.wav" loop preload="none"></audio>
+    </div>
+  </div>
+  <nav id="menu-desplegable" class="menu-nav hidden">
+    <ul class="menu-lista">
+      <li><a href="index.html">Inicio (Bienvenida)</a></li>
+      <li><a href="acceso.html">Inicio de Sesión</a></li>
+      <li><a href="pruebas.html">Pruebas del Proyecto (ESP32 &amp; Ondas)</a></li>
+      <li><a href="portafolio.html">Portafolio del Armado</a></li>
+      <li><a href="kakareta.html">Kakareta IA (Física, Mates, Química y Más)</a></li>
+      <li><a href="listas.html">Listas y Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="auth-screen">
+      <section class="auth-card">
+        <div class="brand-badge">APARTADO DE ACCESO • EQUIPO DE LABORATORIO</div>
+        <h2>Inicio de Sesión</h2>
+        <p class="subtitle">Ingresa con tu cuenta del equipo o usa el acceso rápido con un clic para ir directo a las pruebas.</p>
+
+        <form id="login-form" class="form-stack">
+          <div class="field-group">
+            <label for="username">Usuario</label>
+            <input id="username" type="text" placeholder="Ej. jcamacho" required />
+          </div>
+          <div class="field-group">
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" placeholder="••••••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">INGRESAR AL LABORATORIO</button>
+          <p id="login-error" class="error-msg"></p>
+        </form>
+
+        <div id="session-status-box" class="session-banner hidden">
+          <span id="session-status-text">Sesión activa</span>
+          <button type="button" id="logout-btn" class="btn btn-danger btn-xs">Cerrar sesión</button>
+        </div>
+
+        <div class="quick-access-box">
+          <span class="quick-label">Acceso rápido de equipo (1 clic):</span>
+          <div class="team-chips">
+            <button type="button" class="chip-btn" data-user="jcamacho" data-pass="camacho2026">
+              <strong>José Camacho</strong><small>Admin Lab</small>
+            </button>
+            <button type="button" class="chip-btn" data-user="jvidal" data-pass="vidal2026">
+              <strong>José Vidal</strong><small>Investigador</small>
+            </button>
+            <button type="button" class="chip-btn" data-user="davendano" data-pass="avendano2026">
+              <strong>Diego Avendaño</strong><small>Telemetría</small>
+            </button>
+            <button type="button" class="chip-btn" data-user="adelima" data-pass="delima2026">
+              <strong>Abraham Delima</strong><small>Ondas &amp; Datos</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+  <p>&copy; 2026 Banco de Pruebas de Física &amp; Kakareta IA. Estructura multi-apartado con telemetría ESP32, portafolio y música de fondo.</p>
+</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

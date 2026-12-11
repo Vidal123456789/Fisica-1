@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" rx="24" fill="#091224"/>
+  <rect x="18" y="18" width="764" height="424" rx="18" fill="url(#g)" stroke="#294270" stroke-width="2"/>
+  <path d="M 50 280 Q 170 130 290 270 T 530 250 T 750 220" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.85"/>
+  <circle cx="140" cy="110" r="10" fill="#10b981"/>
+  <circle cx="170" cy="110" r="10" fill="#f59e0b"/>
+  <circle cx="200" cy="110" r="10" fill="#ef4444"/>
+  <text x="54" y="175" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">Etapa 04 • Kakareta AI Studio</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="19">Asistente conversacional de física, mates, química y vida diaria</text>
+  <rect x="54" y="340" width="240" height="44" rx="10" fill="#111f3b" stroke="#3b82f6"/>
+  <text x="74" y="368" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">BANCO FISICA • 2026</text>
+</svg>

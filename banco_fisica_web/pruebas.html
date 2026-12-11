@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pruebas del Proyecto | Banco de Pruebas de Física</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <header class="site-header">
+  <div class="header-top">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="logo-mark">⚛</span>
+      <div>
+        <strong>Banco de Pruebas &amp; Kakareta</strong>
+        <small>Laboratorio de Física • 2026</small>
+      </div>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="acceso.html">INICIO DE SESIÓN</a>
+      <a href="pruebas.html">PRUEBAS DEL PROYECTO</a>
+      <a href="portafolio.html">PORTAFOLIO</a>
+      <a href="kakareta.html">KAKARETA IA</a>
+      <a href="listas.html">LISTAS</a>
+    </nav>
+    <div class="music-bar">
+      <button type="button" id="bg-music-toggle" class="btn btn-ghost btn-xs">♪ Música: OFF</button>
+      <input type="range" id="bg-music-vol" min="0" max="1" step="0.05" value="0.25" title="Volumen música de fondo" />
+      <audio id="bg-music-audio" src="assets/music/ambient_lab.wav" loop preload="none"></audio>
+    </div>
+  </div>
+  <nav id="menu-desplegable" class="menu-nav hidden">
+    <ul class="menu-lista">
+      <li><a href="index.html">Inicio (Bienvenida)</a></li>
+      <li><a href="acceso.html">Inicio de Sesión</a></li>
+      <li><a href="pruebas.html">Pruebas del Proyecto (ESP32 &amp; Ondas)</a></li>
+      <li><a href="portafolio.html">Portafolio del Armado</a></li>
+      <li><a href="kakareta.html">Kakareta IA (Física, Mates, Química y Más)</a></li>
+      <li><a href="listas.html">Listas y Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <div class="sub-status-bar">
+      <span id="user-badge" class="badge">Sesión: Invitado / Equipo</span>
+      <span class="mini-pill">Modo: <strong id="runtime-mode-badge">Detectando...</strong></span>
+      <span class="mini-pill">Paquetes RX: <strong id="rx-packets-badge">0</strong></span>
+      <span class="mini-pill">Tiempo: <strong id="uptime-badge">0.0s</strong></span>
+      <span id="connection-pill" class="pill pill-off">ESP32 Desconectado</span>
+    </div>
+
+    <main class="dashboard-grid">
+      <div class="left-column">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>1. Conexión ESP32 &amp; Telemetría</h3>
+              <p class="card-sub">Puerto serial físico, comandos directos o banco simulado</p>
+            </div>
+            <button id="refresh-ports-btn" class="btn btn-secondary btn-sm">Actualizar puertos</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="field-compact">
+              <label for="port-select">Puerto COM / USB</label>
+              <select id="port-select"></select>
+            </div>
+            <div class="field-compact">
+              <label for="baudrate-select">Baudios</label>
+              <select id="baudrate-select">
+                <option value="115200" selected>115200</option>
+                <option value="9600">9600</option>
+                <option value="230400">230400</option>
+                <option value="921600">921600</option>
+              </select>
+            </div>
+            <div class="field-compact">
+              <label for="sim-profile-select">Perfil Simulador</label>
+              <select id="sim-profile-select">
+                <option value="pendulo">Péndulo Amortiguado (g)</option>
+                <option value="caida_libre">Caída Libre (m)</option>
+                <option value="resorte">Oscilador Masa-Resorte</option>
+                <option value="pulso">Pulso Cuadrado / Barrera</option>
+                <option value="ondas">Generador de Ondas</option>
+              </select>
+            </div>
+            <div class="btn-cluster">
+              <button id="connect-btn" class="btn btn-primary">Conectar ESP32</button>
+              <button id="simulate-btn" class="btn btn-accent">Simular</button>
+              <button id="disconnect-btn" class="btn btn-danger">Desconectar</button>
+            </div>
+          </div>
+
+          <div class="command-bar">
+            <div class="quick-cmds">
+              <button type="button" class="btn btn-ghost btn-xs cmd-quick" data-cmd="PING">PING</button>
+              <button type="button" class="btn btn-ghost btn-xs cmd-quick" data-cmd="ZERO">ZERO (Tara)</button>
+              <button type="button" class="btn btn-ghost btn-xs cmd-quick" data-cmd="STAT">STAT</button>
+              <button type="button" class="btn btn-ghost btn-xs cmd-quick" data-cmd="WAVEOFF">WAVEOFF</button>
+            </div>
+            <div class="cmd-input-group">
+              <input id="esp32-cmd-input" type="text" placeholder="Enviar comando serial al ESP32 (ej. WAVEON:ultrasonido:2.5:1.2)" />
+              <button id="send-cmd-btn" class="btn btn-secondary btn-sm">Enviar</button>
+            </div>
+          </div>
+
+          <div class="wave-panel">
+            <div class="wave-header">
+              <div>
+                <strong>Sensor de Ondas y Frecuencia</strong>
+                <span class="wave-sub">Portadora, frecuencia, amplitud y temporizador</span>
+              </div>
+              <span id="wave-countdown-badge" class="pill pill-off">En espera</span>
+            </div>
+            <div class="wave-controls">
+              <div class="field-compact">
+                <label for="wave-type-select">Tipo de onda</label>
+                <select id="wave-type-select">
+                  <option value="ultrasonido">Ultrasonido (HC-SR04 / Piezo)</option>
+                  <option value="ir_rf">Pulso Óptico / IR / RF</option>
+                  <option value="onda_analogica">Onda Senoidal Analógica (ADC)</option>
+                  <option value="onda_estacionaria">Onda Estacionaria Modulada</option>
+                </select>
+              </div>
+              <div class="field-compact">
+                <label for="wave-freq-input">Frecuencia (Hz)</label>
+                <input id="wave-freq-input" type="number" step="0.1" min="0.1" max="100000" value="2.0" />
+              </div>
+              <div class="field-compact">
+                <label for="wave-amp-input">Amplitud</label>
+                <input id="wave-amp-input" type="number" step="0.1" min="0.1" max="1000" value="1.0" />
+              </div>
+              <div class="btn-cluster">
+                <button id="start-wave-btn" class="btn btn-accent">Activar Ondas (20s)</button>
+                <button id="stop-wave-btn" class="btn btn-ghost">Detener Ondas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-box metric-highlight">
+              <span class="metric-label">Lectura Actual</span>
+              <strong id="live-value" class="metric-num">0.000</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Mínimo / Máximo</span>
+              <strong id="stat-minmax" class="metric-sub-num">0.00 / 0.00</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Promedio ± Desv.</span>
+              <strong id="stat-avgstd" class="metric-sub-num">0.00 ± 0.00</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Trama Serial Cruda</span>
+              <code id="live-raw" class="raw-code">Sin datos recibidos</code>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <div class="canvas-header">
+              <span>Osciloscopio Digital en Tiempo Real</span>
+              <div class="canvas-actions">
+                <span id="sample-count-badge" class="badge-mono">0 muestras</span>
+                <button id="pause-plot-btn" class="btn btn-ghost btn-xs">Pausar gráfica</button>
+                <button id="clear-plot-btn" class="btn btn-ghost btn-xs">Limpiar</button>
+              </div>
+            </div>
+            <canvas id="telemetry-chart" width="840" height="260"></canvas>
+          </div>
+
+          <div class="save-bar">
+            <input id="exp-title" type="text" placeholder="Título del experimento (ej. Péndulo Simple L=0.85m)" />
+            <select id="exp-category">
+              <option value="Cinemática">Cinemática</option>
+              <option value="Dinámica">Dinámica</option>
+              <option value="Ondas y Acústica">Ondas y Acústica</option>
+              <option value="Oscilaciones">Oscilaciones</option>
+              <option value="Electromagnetismo">Electromagnetismo</option>
+              <option value="General" selected>General</option>
+            </select>
+            <input id="exp-notes" type="text" placeholder="Observaciones, longitud, masa o condiciones..." />
+            <button id="save-exp-btn" class="btn btn-primary">Guardar en BD</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>2. Bitácora de Experimentos Guardados</h3>
+              <p class="card-sub">Persistencia SQLite WAL con exportación CSV y carga directa en osciloscopio</p>
+            </div>
+            <div class="btn-cluster">
+              <button id="export-csv-btn" class="btn btn-secondary btn-sm">Exportar CSV Actual</button>
+              <button id="reload-exp-btn" class="btn btn-ghost btn-sm">Recargar BD</button>
+            </div>
+          </div>
+          <div id="experiments-list" class="experiments-list"></div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <section class="card formula-card">
+          <div class="card-header">
+            <div>
+              <h3>Calculadora Rápida de Laboratorio</h3>
+              <p class="card-sub">Gravedad $g$, frecuencia $f$ y longitud de onda $\lambda$</p>
+            </div>
+          </div>
+          <div class="formula-grid">
+            <div class="field-compact">
+              <label for="calc-length">Longitud L (m)</label>
+              <input id="calc-length" type="number" step="0.01" value="1.00" />
+            </div>
+            <div class="field-compact">
+              <label for="calc-period">Período T (s)</label>
+              <input id="calc-period" type="number" step="0.01" value="2.01" />
+            </div>
+            <div class="field-compact">
+              <label for="calc-speed">Vel. Onda v (m/s)</label>
+              <input id="calc-speed" type="number" step="0.1" value="343.0" />
+            </div>
+            <div class="formula-result" id="formula-output">
+              g = 9.772 m/s² • f = 0.498 Hz • λ = 689.4 m
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Kakareta IA — Resumen de Señal</h3>
+              <p class="card-sub">Analiza aquí o abre la página completa de Kakareta IA</p>
+            </div>
+            <a href="kakareta.html" class="btn btn-accent btn-xs">Abrir Página Kakareta IA ↗</a>
+          </div>
+          <button type="button" id="quick-analyze-bridge-btn" class="btn btn-primary btn-sm">Analizar señal actual</button>
+          <div id="quick-bridge-output" class="bridge-box">Presiona "Analizar señal actual" para obtener estadísticas e interpretación.</div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+  <p>&copy; 2026 Banco de Pruebas de Física &amp; Kakareta IA. Estructura multi-apartado con telemetría ESP32, portafolio y música de fondo.</p>
+</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

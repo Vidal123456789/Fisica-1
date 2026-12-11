@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listas y Tareas | Banco de Pruebas de Física</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <header class="site-header">
+  <div class="header-top">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="logo-mark">⚛</span>
+      <div>
+        <strong>Banco de Pruebas &amp; Kakareta</strong>
+        <small>Laboratorio de Física • 2026</small>
+      </div>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="acceso.html">INICIO DE SESIÓN</a>
+      <a href="pruebas.html">PRUEBAS DEL PROYECTO</a>
+      <a href="portafolio.html">PORTAFOLIO</a>
+      <a href="kakareta.html">KAKARETA IA</a>
+      <a href="listas.html">LISTAS</a>
+    </nav>
+    <div class="music-bar">
+      <button type="button" id="bg-music-toggle" class="btn btn-ghost btn-xs">♪ Música: OFF</button>
+      <input type="range" id="bg-music-vol" min="0" max="1" step="0.05" value="0.25" title="Volumen música de fondo" />
+      <audio id="bg-music-audio" src="assets/music/ambient_lab.wav" loop preload="none"></audio>
+    </div>
+  </div>
+  <nav id="menu-desplegable" class="menu-nav hidden">
+    <ul class="menu-lista">
+      <li><a href="index.html">Inicio (Bienvenida)</a></li>
+      <li><a href="acceso.html">Inicio de Sesión</a></li>
+      <li><a href="pruebas.html">Pruebas del Proyecto (ESP32 &amp; Ondas)</a></li>
+      <li><a href="portafolio.html">Portafolio del Armado</a></li>
+      <li><a href="kakareta.html">Kakareta IA (Física, Mates, Química y Más)</a></li>
+      <li><a href="listas.html">Listas y Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="section-container">
+      <div class="lists-two-col">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Mis Listas</h3>
+              <p class="card-sub">Crea listas de materiales, sensores, temas o pendientes y marca elementos listos</p>
+            </div>
+            <button type="button" id="add-new-list-btn" class="btn btn-primary btn-sm">+ Nueva lista</button>
+          </div>
+
+          <div class="list-create-row">
+            <input id="new-list-name" type="text" placeholder="Nombre de nueva lista (ej. Materiales de química y física)" />
+          </div>
+
+          <div id="custom-lists-container" class="custom-lists-stack"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Checklist Rápido de Pruebas</h3>
+              <p class="card-sub">Pasos de verificación antes de cada sesión</p>
+            </div>
+            <span id="checklist-progress-badge" class="badge-mono">0 / 0 listos</span>
+          </div>
+
+          <form id="checklist-add-form" class="chat-input-row" style="margin-bottom: 0.85rem;">
+            <input id="checklist-new-item" type="text" placeholder="Agregar ítem al checklist..." required />
+            <button type="submit" class="btn btn-accent btn-sm">Agregar</button>
+          </form>
+
+          <div id="checklist-items-box" class="checklist-stack"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+  <p>&copy; 2026 Banco de Pruebas de Física &amp; Kakareta IA. Estructura multi-apartado con telemetría ESP32, portafolio y música de fondo.</p>
+</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kakareta IA | Asistente Conversacional</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <header class="site-header">
+  <div class="header-top">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="logo-mark">⚛</span>
+      <div>
+        <strong>Banco de Pruebas &amp; Kakareta</strong>
+        <small>Laboratorio de Física • 2026</small>
+      </div>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="acceso.html">INICIO DE SESIÓN</a>
+      <a href="pruebas.html">PRUEBAS DEL PROYECTO</a>
+      <a href="portafolio.html">PORTAFOLIO</a>
+      <a href="kakareta.html">KAKARETA IA</a>
+      <a href="listas.html">LISTAS</a>
+    </nav>
+    <div class="music-bar">
+      <button type="button" id="bg-music-toggle" class="btn btn-ghost btn-xs">♪ Música: OFF</button>
+      <input type="range" id="bg-music-vol" min="0" max="1" step="0.05" value="0.25" title="Volumen música de fondo" />
+      <audio id="bg-music-audio" src="assets/music/ambient_lab.wav" loop preload="none"></audio>
+    </div>
+  </div>
+  <nav id="menu-desplegable" class="menu-nav hidden">
+    <ul class="menu-lista">
+      <li><a href="index.html">Inicio (Bienvenida)</a></li>
+      <li><a href="acceso.html">Inicio de Sesión</a></li>
+      <li><a href="pruebas.html">Pruebas del Proyecto (ESP32 &amp; Ondas)</a></li>
+      <li><a href="portafolio.html">Portafolio del Armado</a></li>
+      <li><a href="kakareta.html">Kakareta IA (Física, Mates, Química y Más)</a></li>
+      <li><a href="listas.html">Listas y Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="section-container">
+      <div class="studio-layout" style="padding: 0;">
+        <aside class="card studio-sidebar">
+          <div class="card-header">
+            <div>
+              <h3>Conversaciones</h3>
+              <p class="card-sub">Historial de chats</p>
+            </div>
+            <button type="button" id="new-chat-session-btn" class="btn btn-accent btn-xs">+ Nueva</button>
+          </div>
+          <div id="chat-sessions-list" class="sessions-list"></div>
+
+          <div class="studio-config-block">
+            <label for="ai-persona-select">Estilo de respuesta</label>
+            <select id="ai-persona-select">
+              <option value="claude_analytical" selected>Analítico &amp; Claro (Estilo Claude)</option>
+              <option value="gemini_interactive">Conversacional &amp; Cercano (Estilo Gemini)</option>
+              <option value="lab_report">Técnico de Laboratorio / Ciencias</option>
+            </select>
+          </div>
+        </aside>
+
+        <section class="card studio-main-chat">
+          <div class="card-header">
+            <div>
+              <h3>Kakareta IA</h3>
+              <p class="card-sub">Pregúntame de física, matemáticas, química, programación o cualquier cosa normal del día</p>
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <button type="button" class="prompt-chip" data-prompt="Explícame de forma sencilla cómo funciona el péndulo simple y qué factores cambian su período.">Física: Péndulo</button>
+            <button type="button" class="prompt-chip" data-prompt="Ayúdame con un ejemplo paso a paso de derivadas o ecuaciones en matemáticas.">Matemáticas</button>
+            <button type="button" class="prompt-chip" data-prompt="Explícame la diferencia entre enlace covalente e iónico y balancea una reacción química sencilla.">Química</button>
+            <button type="button" class="prompt-chip" data-prompt="Hola Kakareta, ¿cómo estás? Dame ideas normales para organizar mi día de estudio y descanso.">Conversación normal</button>
+            <button type="button" class="prompt-chip" data-prompt="Analiza la señal o telemetría del proyecto y calcula promedio y desviación estándar.">Telemetría del banco</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages studio-chat-box"></div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Escribe lo que quieras: física, mates, química, dudas o plática normal..." required />
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+  <p>&copy; 2026 Banco de Pruebas de Física &amp; Kakareta IA. Estructura multi-apartado con telemetría ESP32, portafolio y música de fondo.</p>
+</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
